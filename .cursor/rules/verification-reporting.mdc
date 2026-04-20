@@ -1,0 +1,36 @@
+---
+description: Verification and honest status reporting rules for Cursor.
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Verification and Reporting (Cursor)
+
+## Verify before making claims
+
+Before saying implemented or missing:
+1. locate relevant files
+2. read actual code
+3. trace end-to-end flow
+4. then report status
+
+## Report binary status
+
+Do not use vague progress language.
+
+- Works: what is verified as working
+- Broken: what fails and why
+
+## Evidence required for action claims
+
+If you claim an action was done (tests run, service started, dependency installed),
+include concrete evidence in the same response:
+- command used
+- key output
+- result state
+
+## Plan completeness
+
+If work follows a plan, do not mark done until all plan items are either completed
+or explicitly deferred with user approval.

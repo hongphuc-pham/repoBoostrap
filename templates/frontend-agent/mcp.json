@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "stdio",
+      "disabled": false,
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "timeout": 60000
+    },
+    "angular-cli": {
+      "type": "stdio",
+      "disabled": false,
+      "command": "npx",
+      "args": ["-y", "@angular/cli", "mcp"],
+      "timeout": 60000
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "disabled": false,
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "timeout": 60000
+    }
+  }
+}

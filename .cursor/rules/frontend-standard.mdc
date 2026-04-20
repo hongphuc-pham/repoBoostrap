@@ -1,0 +1,33 @@
+---
+description: Frontend standard rule for Cursor projects with Angular, UI UX Pro Max, and BEADS protocol.
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.html"
+  - "**/*.scss"
+alwaysApply: false
+---
+
+# Frontend Standard Rule (Cursor)
+
+## Mandatory sequence
+
+1. Start UI work with UI UX Pro Max design-system discovery.
+2. Implement with stack conventions and semantic design tokens.
+3. Run accessibility and performance checks before declaring completion.
+4. Update shared error memory for recurring issues.
+
+## BEADS protocol
+
+- **B**aseline the current behavior.
+- **E**xperience define the UX target.
+- **A**rchitecture choose the simplest safe design.
+- **D**elivery implement and verify.
+- **S**afeguards log recurring issues and fixes.
+
+## Preferred frontend standards
+
+- Use reusable components before introducing new patterns.
+- Avoid hardcoded design constants when tokens exist.
+- Keep loading/empty/error states explicit in UI.
+- Prefer deterministic fixes backed by verification evidence.

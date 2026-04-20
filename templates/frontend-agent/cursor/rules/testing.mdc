@@ -1,0 +1,99 @@
+---
+description: Testing standards for Angular SPA projects using Vitest (unit) and Playwright (E2E).
+globs:
+  - "**/*.spec.ts"
+  - "**/*.test.ts"
+  - "**/playwright.config.ts"
+  - "**/vitest.config.ts"
+alwaysApply: false
+---
+
+# Testing Standards
+
+## Unit Tests (Vitest)
+
+- Framework: Vitest v3.x — native ESM, no Babel transform needed
+- Location: `tests/unit/**/*.test.ts`
+- Run: `npm test` (single run) | `npm run test:watch` (watch mode)
+- Coverage: `npm run test:coverage` — must meet 80% thresholds
+
+### Required for every test file
+
+```typescript
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+```
+
+### Mocking process streams (cross-platform)
+
+```typescript
+// ✅ Use vi.spyOn — typed correctly, works on all platforms
+const getOutput = (() => {
+  const chunks: string[] = []
+  vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk.toString() : String(chunk))
+    return true
+  })
+  return () => chunks.join('')
+})()
+// restore in afterEach: vi.restoreAllMocks()
+
+// ❌ Never override process.stdout.write directly — breaks TypeScript strict mode
+```
+
+### Cross-platform path assertions
+
+```typescript
+// ✅ Use path.join — handles separators on all platforms
+expect(result).toBe(path.join(tmpDir, '.claude', 'agents', 'file.md'))
+
+// ❌ Avoid hardcoded separators
+expect(result).toBe(tmpDir + '\\.claude\\agents\\file.md')
+```
+
+### Idempotency testing
+
+```typescript
+// ✅ Write a sentinel value and verify it's unchanged after second run
+fs.writeFileSync(targetFile, '# sentinel')
+run()
+expect(fs.readFileSync(targetFile, 'utf8')).toBe('# sentinel')
+
+// ❌ Avoid mtimeMs comparison — NTFS has limited timestamp resolution
+```
+
+## E2E Tests (Playwright)
+
+- Config: `playwright.config.ts` (from `templates/playwright/`)
+- Location: `tests/e2e/**/*.spec.ts`
+- Run: `npx playwright test`
+- Debug headed: `npx playwright test --headed --project=chromium-desktop`
+- Show trace: `npx playwright show-trace test-results/*/trace.zip`
+
+### Auto-recording (zero config required)
+
+| Artifact | Trigger | Location |
+|----------|---------|----------|
+| Screenshot | Assertion failure | `test-results/*/screenshot.png` |
+| Video | Test failure | `test-results/*/video.webm` |
+| Trace | First retry | `test-results/*/trace.zip` |
+| HTML report | Always | `playwright-report/index.html` |
+
+### Locator strategy
+
+```typescript
+// ✅ data-testid — stable across refactors
+page.getByTestId('login-submit')
+
+// ❌ CSS class — breaks on styling changes
+page.locator('.btn-primary')
+```
+
+### Page Object Model
+
+All locators live in `tests/pages/`. Specs import Page Objects, never access `page.locator()` directly.
+
+## CI Behavior
+
+- Unit tests run on: ubuntu, macos, windows (GitHub Actions matrix)
+- E2E tests run on: ubuntu-latest (CI), any platform (local)
+- All artifacts uploaded on failure — no manual `--save-storage` needed

@@ -1,0 +1,17 @@
+{
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "eslint.validate": ["javascript", "typescript", "html"],
+  "scss.validate": true,
+  "vitest.enable": true,
+  "vitest.workspaceConfig": "vitest.config.ts",
+  "playwright.reuseBrowser": false,
+  "playwright.showTrace": true
+}

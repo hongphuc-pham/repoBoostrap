@@ -1,0 +1,18 @@
+---
+description: Lightweight lessons loop for preventing repeated mistakes in Cursor.
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Lessons Loop (Cursor)
+
+When a mistake is corrected by the user:
+
+1. record a concise lesson in project memory (`.claude/rules/lessons.md` if present,
+   otherwise `docs/lessons.md`)
+2. check for existing matching lesson first
+3. increment recurrence count instead of duplicating
+4. convert high-frequency lessons into durable rules
+
+Goal: reduce repeat errors across sessions and contributors.

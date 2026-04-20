@@ -1,0 +1,36 @@
+---
+description: Core execution behaviors adapted from Claude rules for Cursor.
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Core Behaviors (Cursor)
+
+## 1) Surface assumptions before non-trivial work
+
+When requirements are not explicit, state assumptions first and ask for correction.
+Do not silently guess critical details.
+
+## 2) Stop on ambiguity and contradictions
+
+If two instructions conflict, stop and ask which one takes precedence.
+Never continue with hidden interpretation.
+
+## 3) Keep solutions simple
+
+- no speculative architecture
+- no premature abstraction
+- no features beyond request
+- avoid multi-layer wrappers for one use case
+
+Use DRY, KISS, and YAGNI by default.
+
+## 4) Scope discipline
+
+Touch only files needed for the request.
+Do not refactor unrelated areas without explicit approval.
+
+## 5) Verify before claiming done
+
+Run relevant checks, review your own diff, and validate unhappy paths before saying complete.

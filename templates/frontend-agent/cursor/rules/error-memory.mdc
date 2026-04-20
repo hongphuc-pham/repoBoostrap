@@ -1,0 +1,16 @@
+---
+description: Repeated error handling memory for Cursor.
+globs:
+  - "**/*"
+alwaysApply: false
+---
+
+# Error Memory Rule (Cursor)
+
+Before solving an error, search the project error memory:
+
+- `.claude/knowledge/error-solutions.md` if present
+- `docs/error-solutions.md` fallback for non-Claude projects
+
+If a matching signature exists, apply that fix path first.
+If not, solve and append a new entry using the shared template format.

@@ -1,0 +1,43 @@
+---
+description: Shared coding standards for Cursor aligned with Claude rule intent.
+globs:
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.py"
+  - "**/*.java"
+  - "**/*.dart"
+  - "**/*.sql"
+alwaysApply: true
+---
+
+# Code Standards (Cursor)
+
+## Documentation-first for APIs
+
+Before using unfamiliar APIs, confirm signatures from current documentation/MCP
+instead of relying on memory.
+
+## Modify existing files first
+
+Prefer updating existing modules over creating new files unless separation is clearly
+needed and requested.
+
+## No silent failures
+
+Forbidden patterns:
+- swallowing exceptions
+- returning fake fallback data on failure
+- returning empty success-like values to hide errors
+
+Required:
+- log with context
+- rethrow or return explicit error state
+
+## Maintainability
+
+- remove dead code introduced by your own changes
+- avoid duplicated logic when reusable utilities already exist
+- use meaningful names and explicit contracts
+- no TODO placeholders in finished work
